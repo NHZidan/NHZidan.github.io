@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD. Nabil Hossain Zidan | Computer Science &amp; Engineering Graduate</title>
+  <meta name="description" content="Portfolio of MD. Nabil Hossain Zidan, a Computer Science and Engineering graduate in Dhaka looking for IT support, documentation and office operations roles.">
+  <meta name="theme-color" content="#F7F9FB">
+  <meta property="og:title" content="MD. Nabil Hossain Zidan | Portfolio">
+  <meta property="og:description" content="Computer Science and Engineering graduate in Dhaka. Projects, skills, education and contact details.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F7F9FB;
+      --ink: #14202B;
+      --muted: #4F5E6B;
+      --blue: #1F4E79;
+      --blue-deep: #163A5A;
+      --rule: #D3DEE8;
+      --band: #EAF1F7;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --wrap: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 17px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    a:hover { color: var(--blue-deep); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+    .wrap { width: min(var(--wrap), calc(100% - 40px)); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 100; }
+    .skip:focus { left: 8px; }
+
+    /* Top bar */
+    .bar { position: sticky; top: 0; z-index: 20; background: rgba(247,249,251,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 20px; }
+    .mark { font: 600 19px/1 var(--serif); color: var(--ink); text-decoration: none; }
+    .mark .short { display: none; }
+    .nav { display: flex; gap: 26px; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15.5px; padding: 6px 0; border-bottom: 2px solid transparent; }
+    .nav a:hover { color: var(--ink); border-bottom-color: var(--blue); }
+
+    /* Hero */
+    .hero { padding: 72px 0 64px; background: linear-gradient(180deg, #DCE8F3 0%, #EAF1F7 55%, #F7F9FB 100%); }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; }
+    h1 { font: 600 clamp(44px, 6.4vw, 78px)/1.02 var(--serif); letter-spacing: -.02em; }
+    .prefix { display: block; font: 500 20px/1 var(--sans); color: var(--muted); letter-spacing: 0; margin-bottom: 14px; }
+    .role { font: 500 22px/1.35 var(--serif); color: var(--blue); margin-top: 18px; }
+    .intro { max-width: 52ch; color: #2A3947; margin-top: 22px; font-size: 18.5px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-block; padding: 13px 24px; border-radius: 4px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid var(--blue); }
+    .btn.solid { background: var(--blue); color: #fff; }
+    .btn.solid:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+    .btn.line { color: var(--blue); background: transparent; }
+    .btn.line:hover { background: var(--band); }
+    .elsewhere { margin-top: 22px; color: var(--muted); font-size: 16px; }
+    .elsewhere a { margin-right: 18px; font-weight: 500; }
+
+    .portrait { position: relative; justify-self: end; width: 100%; max-width: 340px; }
+    .portrait::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--blue); border-radius: 4px; }
+    .portrait img { position: relative; display: block; width: 100%; aspect-ratio: 7 / 9; object-fit: cover; border: 8px solid #fff; border-radius: 4px; background: #fff; box-shadow: 0 14px 34px rgba(22,58,90,.18); }
+
+    /* Facts strip */
+    .facts { background: var(--band); border-block: 1px solid var(--rule); }
+    .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 26px 0; }
+    .facts dt { color: var(--muted); font-size: 14.5px; font-weight: 500; }
+    .facts dd { font: 600 18px/1.35 var(--serif); margin-top: 2px; }
+
+    /* Sections */
+    section.block { padding: 72px 0 0; }
+    .row { display: grid; grid-template-columns: 220px 1fr; gap: 48px; padding-top: 28px; border-top: 1px solid var(--rule); }
+    h2 { font: 600 30px/1.15 var(--serif); letter-spacing: -.01em; }
+    .lede { max-width: 62ch; font-size: 19px; color: #24323F; }
+    .lede + .lede { margin-top: 16px; }
+
+    .skills { list-style: none; }
+    .skills li { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .skills li:first-child { padding-top: 0; }
+    .skills li:last-child { border-bottom: 0; }
+    .skills strong { font-weight: 600; }
+    .skills span { color: #2A3947; }
+
+    .project { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+    .project:first-child { padding-top: 0; }
+    .project:last-of-type { border-bottom: 0; }
+    .project header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+    h3 { font: 600 23px/1.25 var(--serif); }
+    .when { color: var(--muted); font-size: 15.5px; }
+    .project p { max-width: 62ch; margin-top: 8px; color: #2A3947; }
+    .built { margin-top: 10px; font-size: 15.5px; color: var(--muted); }
+    .built b { font-weight: 600; color: var(--ink); }
+    .note { margin-top: 6px; font-size: 14.5px; color: var(--muted); max-width: 62ch; }
+
+    .edu { list-style: none; }
+    .edu li { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    .edu li:first-child { padding-top: 0; }
+    .edu li:last-child { border-bottom: 0; }
+    .edu .yr { color: var(--muted); font-size: 15.5px; padding-top: 3px; }
+    .edu h3 { font-size: 19px; }
+    .edu p { color: var(--muted); font-size: 16px; }
+    .edu .grade { font-weight: 600; white-space: nowrap; padding-top: 2px; }
+
+    .contact-line { font: 600 clamp(24px, 3.4vw, 36px)/1.2 var(--serif); word-break: break-word; }
+    .contact-line a { color: var(--ink); text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
+    .contact-line a:hover { color: var(--blue); }
+    .contact-meta { margin-top: 22px; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 40px; }
+    .contact-meta dt { color: var(--muted); font-size: 14.5px; font-weight: 500; }
+    .contact-meta dd { font-weight: 500; }
+
+    footer { margin-top: 88px; border-top: 1px solid var(--rule); padding: 26px 0 40px; color: var(--muted); font-size: 15px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 56px; }
+      .portrait { justify-self: start; max-width: 300px; margin-right: 18px; }
+      .facts dl { grid-template-columns: repeat(2, 1fr); }
+      .row { grid-template-columns: 1fr; gap: 22px; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 16.5px; }
+      .mark .full { display: none; }
+      .mark .short { display: inline; }
+      .nav { gap: 16px; }
+      .nav a { font-size: 14.5px; }
+      .hero { padding-top: 48px; }
+      .skills li { grid-template-columns: 1fr; gap: 2px; }
+      .edu li { grid-template-columns: 1fr; gap: 2px; }
+      .edu .grade { padding-top: 4px; }
+      .contact-meta { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 470px) { .nav a:nth-child(n+4) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print { .bar, .actions { display: none; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="mark" href="#top" aria-label="Back to the top"><span class="full">MD. Nabil Hossain Zidan</span><span class="short">Nabil Zidan</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <h1><span class="prefix">MD.</span>Nabil Hossain Zidan</h1>
+          <p class="role">Computer Science &amp; Engineering graduate</p>
+          <p class="intro">I keep records accurate, learn new tools quickly and explain things clearly. I'm looking for an internship or entry-level role in IT support, documentation or office operations in Dhaka.</p>
+          <div class="actions">
+            <a class="btn solid" href="MD_Nabil_Hossain_Zidan_CV.pdf" download>Download CV</a>
+            <a class="btn line" href="mailto:nabilhossainzidan01@gmail.com">Email me</a>
+          </div>
+          <p class="elsewhere">
+            <a href="https://www.linkedin.com/in/nabilhossainzidan/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/NHZidan" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <figure class="portrait">
+          <img src="portrait.jpg" width="340" height="437" alt="Portrait of MD. Nabil Hossain Zidan">
+        </figure>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="wrap">
+        <dl>
+          <div><dt>Degree</dt><dd>BSc in Computer Science &amp; Engineering</dd></div>
+          <div><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
+          <div><dt>Languages</dt><dd>Bangla, English</dd></div>
+          <div><dt>Available for</dt><dd>Full-time, on site</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="block" id="about">
+      <div class="wrap row">
+        <h2>About</h2>
+        <div>
+          <p class="lede">I studied Computer Science and Engineering at Bangladesh University of Business and Technology and finished my coursework in 2023. My projects all deal with records: donors and blood stock, patient reminders, products and customers.</p>
+          <p class="lede">That work taught me to check data for errors, keep information organised and document what I build. I'm comfortable with Word, Excel and PowerPoint, I pick up new systems quickly, and I work well on my own or in a team.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="wrap row">
+        <h2>Skills</h2>
+        <ul class="skills">
+          <li><strong>Office tools</strong><span>MS Word, Excel and PowerPoint; email and internet applications; document and file management</span></li>
+          <li><strong>Technical</strong><span>Database fundamentals; basic IT troubleshooting; basic web and software knowledge; technical documentation</span></li>
+          <li><strong>Accuracy</strong><span>Attention to detail; checking records for errors and duplicates; keeping information organised and up to date</span></li>
+          <li><strong>Working style</strong><span>Clear written and spoken communication; teamwork; time management; working under pressure; quick learning</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <div class="wrap row">
+        <h2>Projects</h2>
+        <div>
+          <article class="project">
+            <header>
+              <h3>E-commerce website</h3>
+              <span class="when">Capstone project, Sep–Nov 2023</span>
+            </header>
+            <p>A complete online store with product catalog management, user accounts, secure payment and a responsive layout. Product and customer data is stored in a database, and I tested the site on different screen sizes.</p>
+            <p class="built"><b>Built with:</b> PHP / Laravel, HTML, CSS, MySQL</p>
+          </article>
+          <article class="project">
+            <header>
+              <h3>Healthcare Android app</h3>
+              <span class="when">Jan–May 2022</span>
+            </header>
+            <p>An app for keeping personal health records: symptoms, medication reminders and appointments, with simple forms that are quick to fill in and review.</p>
+            <p class="built"><b>Built with:</b> Android, Java</p>
+          </article>
+          <article class="project">
+            <header>
+              <h3>Blood bank management system</h3>
+              <span class="when">Sep–Nov 2021</span>
+            </header>
+            <p>Software for donor registration, blood inventory and distribution tracking, designed to keep stock information current and cut down on duplicate or incorrect records.</p>
+            <p class="built"><b>Built with:</b> Java, MySQL</p>
+          </article>
+          <p class="note">Technologies are listed from the time of each project; my current skill level in them may differ.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education">
+      <div class="wrap row">
+        <h2>Education</h2>
+        <ul class="edu">
+          <li>
+            <span class="yr">2019–2023</span>
+            <div><h3>BSc in Computer Science &amp; Engineering</h3><p>Bangladesh University of Business and Technology</p></div>
+            <span class="grade">CGPA 2.94 / 4.00</span>
+          </li>
+          <li>
+            <span class="yr">2016–2018</span>
+            <div><h3>Higher Secondary Certificate</h3><p>Ideal College, Dhanmondi</p></div>
+            <span class="grade">GPA 3.42 / 5.00</span>
+          </li>
+          <li>
+            <span class="yr">2014–2016</span>
+            <div><h3>Secondary School Certificate</h3><p>Hazrat Shah Ali Model High School</p></div>
+            <span class="grade">GPA 4.78 / 5.00</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="wrap row">
+        <h2>Contact</h2>
+        <div>
+          <p class="contact-line"><a href="mailto:nabilhossainzidan01@gmail.com">nabilhossainzidan01@gmail.com</a></p>
+          <dl class="contact-meta">
+            <div><dt>Phone</dt><dd><a href="tel:+8801852224855">+880 1852 224855</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nabilhossainzidan/" target="_blank" rel="noopener">nabilhossainzidan</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/NHZidan" target="_blank" rel="noopener">NHZidan</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> MD. Nabil Hossain Zidan</span>
+      <span>Dhaka, Bangladesh</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
