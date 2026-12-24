@@ -44,12 +44,13 @@
     .bar { position: sticky; top: 0; z-index: 20; background: rgba(247,249,251,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
     .bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 20px; }
     .mark { font: 600 19px/1 var(--serif); color: var(--ink); text-decoration: none; }
+    .mark .short { display: none; }
     .nav { display: flex; gap: 26px; }
     .nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15.5px; padding: 6px 0; border-bottom: 2px solid transparent; }
     .nav a:hover { color: var(--ink); border-bottom-color: var(--blue); }
 
     /* Hero */
-    .hero { padding: 72px 0 64px; }
+    .hero { padding: 72px 0 64px; background: linear-gradient(180deg, #DCE8F3 0%, #EAF1F7 55%, #F7F9FB 100%); }
     .hero .wrap { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; }
     h1 { font: 600 clamp(44px, 6.4vw, 78px)/1.02 var(--serif); letter-spacing: -.02em; }
     .prefix { display: block; font: 500 20px/1 var(--sans); color: var(--muted); letter-spacing: 0; margin-bottom: 14px; }
@@ -66,7 +67,7 @@
 
     .portrait { position: relative; justify-self: end; width: 100%; max-width: 340px; }
     .portrait::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--blue); border-radius: 4px; }
-    .portrait img { position: relative; display: block; width: 100%; aspect-ratio: 7 / 9; object-fit: cover; border-radius: 4px; background: var(--band); }
+    .portrait img { position: relative; display: block; width: 100%; aspect-ratio: 7 / 9; object-fit: cover; border: 8px solid #fff; border-radius: 4px; background: #fff; box-shadow: 0 14px 34px rgba(22,58,90,.18); }
 
     /* Facts strip */
     .facts { background: var(--band); border-block: 1px solid var(--rule); }
@@ -126,6 +127,8 @@
     }
     @media (max-width: 620px) {
       body { font-size: 16.5px; }
+      .mark .full { display: none; }
+      .mark .short { display: inline; }
       .nav { gap: 16px; }
       .nav a { font-size: 14.5px; }
       .hero { padding-top: 48px; }
@@ -144,7 +147,7 @@
 
   <header class="bar">
     <div class="wrap">
-      <a class="mark" href="#top" aria-label="Back to the top">Nabil Zidan</a>
+      <a class="mark" href="#top" aria-label="Back to the top"><span class="full">MD. Nabil Hossain Zidan</span><span class="short">Nabil Zidan</span></a>
       <nav class="nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
